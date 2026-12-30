@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>נמסר שליחויות | משלוחי אקספרס במרכז ובדרום</title>
+<meta name="description" content="שליח אוסף מכם ומוסר ביד, עד 20:00. אשדוד, יבנה, גדרה ויישובי גדרות, וגם תל אביב, הרצליה, נתניה ובאר שבע. מזמינים בוואטסאפ ומקבלים מחיר לפני שהשליח יוצא.">
+<meta property="og:title" content="שלחתם? נמסר.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="נמסר שליחויות">
+<meta property="og:url" content="https://nimsarexpress.netlify.app/">
+<meta property="og:image" content="https://nimsarexpress.netlify.app/og.jpg?2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:description" content="משלוחי אקספרס במרכז ובדרום, עד 20:00. מזמינים בוואטסאפ, שליח אוסף מכם ומוסר ביד.">
+<meta property="og:locale" content="he_IL">
+<link rel="canonical" href="https://nimsarexpress.netlify.app/">
+<script type="application/ld+json">/*LD*/</script>
+<meta name="theme-color" content="#004a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 6h38a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20L2 32z' fill='%2300593f'/%3E%3Cpath d='M22 33l9 9 19-20' fill='none' stroke='%23ffc61a' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preload" href="/f/m-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f/p6-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* ============================================================
+   כאן ממלאים את הפרטים של העסק. שום דבר אחר לא צריך לשנות.
+   שדה שנשאר ריק פשוט לא מופיע בדף.
+   ============================================================ */
+const BUSINESS = {
+  whatsapp: "0508333003",
+  phone: "0508333003",
+  email: "omri42000@gmail.com",   // אפשר להחליף למייל של העסק
+  businessId: "",                 // מספר עוסק או ח.פ
+  hours: "ימים א׳ עד ה׳, 11:00 עד 20:00",
+  open: { days: [0, 1, 2, 3, 4], from: 11, to: 20 },   // 0 = יום ראשון
+  reviews: [         // המלצות אמיתיות של לקוחות. האזור מופיע רק כשיש כאן לפחות אחת
+    // { text: "מה הלקוח כתב", name: "שם הלקוח", role: "משרד, חנות או עיר" },
+  ]
+};
+</script>
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div class="cities" id="cities" aria-hidden="true"></div>
+  <div class="wrap top">
+    <a class="name" href="#hero">נמסר שליחויות</a>
+    <a class="tel" data-tel-link><!--TEL--><span data-tel dir="ltr"></span></a>
+  </div>
+  <div class="wrap hero-main">
+    <div class="hero-text">
+      <h1 aria-label="שלחתם? נמסר. משלוחי אקספרס במרכז ובדרום, עד 20:00">
+        <span aria-hidden="true">שלחתם?</span>
+        <span class="flip" aria-hidden="true"><span class="flip-in"><!--SIGN-DONE--><!--SIGN-GO--></span></span>
+        <span class="h1b" aria-hidden="true">משלוחי אקספרס במרכז ובדרום, עד 20:00</span>
+      </h1>
+      <p class="lead">שליח אוסף מכם, מוסר ביד, ואתם מקבלים הודעה.</p>
+    </div>
+    <div class="slot" id="slot"></div>
+    <form class="pick" id="pick" novalidate>
+      <div class="pair">
+        <label>מאיפה<select id="pFrom"></select></label>
+        <label>לאן<select id="pTo"></select></label>
+      </div>
+      <p class="pick-err" id="pickErr" role="alert" hidden></p>
+      <p class="price" id="price" aria-live="polite" hidden></p>
+      <button class="btn btn-y" type="submit" id="pickGo">לקבל מחיר למשלוח הזה</button>
+      <p class="now" id="now" hidden></p>
+    </form>
+  </div>
+</header>
+
+<main>
+<section class="proof" aria-label="למה נמסר"><ul class="wrap">
+  <li><!--TICK--><span>הרבה לקוחות כבר שלחו איתנו, והם מרוצים מאוד</span></li>
+  <li><!--TICK--><span>עובדים עם רשת של כ־1,000 שליחים בפריסה ארצית</span></li>
+</ul></section>
+
+<section class="bays" aria-label="אופנוע או רכב">
+  <div class="bay bay-m"><!--IMG moto 1080 1350 (min-width:760px) 50vw, 100vw|מחשב נייד, מעטפה, חבילה, טלפון ומפתחות בתוך ריבוע צהוב שמסומן על הכביש-->
+    <div><h2><span>נכנס לארגז?</span> <b>אופנוע.</b></h2></div>
+    <p>חוזים, מפתחות, מחשב נייד, כל חבילה קטנה. עובר פקקים ולא מחפש חניה.</p></div>
+  <div class="bay"><!--IMG van 1080 1350 (min-width:760px) 50vw, 100vw|ערימת קרטונים, מעטפה ודיסקי בלם בתוך ריבוע לבן שמסומן על הכביש-->
+    <div><h2><span>לא נכנס?</span> <b>רכב.</b></h2></div>
+    <p>קרטונים, סחורה, חלקי חילוף, דברים שבירים. לא בטוחים? שלחו תמונה, ואנחנו נבחר.</p></div>
+</section>
+
+<section class="who" aria-label="למי זה מתאים">
+  <article class="panel p-law"><!--IMGLAW-->
+    <div><h3>החוזה מחכה לחתימה. לא לשליח.</h3>
+    <p>העברת מסמכים, סבב חתימות ומסירה אישית, מהמשרד שלכם ובחזרה.</p>
+    <p class="off">עורכי דין: 50 ₪ פחות על כל מסירה אישית עם תצהיר</p><br>
+    <a href="/orchei-din">שליחויות לעורכי דין</a></div></article>
+  <article class="panel p-biz"><!--IMG biz 1080 1620 (min-width:901px) 30vw, 100vw|קרטונים ושני דיסקי בלם על רקע ירוק-->
+    <div><h3>הלקוח רוצה היום? תגידו כן.</h3>
+    <p>הזמנה ללקוח, סחורה בין סניפים, חלק שחסר באמצע עבודה. שולחים קבוע? נסגור מחיר קבוע.</p>
+    <a href="/asakim-vechanuyot">משלוחים לעסקים</a></div></article>
+  <article class="panel p-me"><!--IMG priv 1080 1620 (min-width:901px) 30vw, 100vw|מתנה עם סרט ירוק וצרור מפתחות-->
+    <div><h3>המפתח נשאר אצל ההורים?</h3>
+    <p>שליח יביא אותו. וגם את המתנה ליום ההולדת, ואת מה שקניתם יד שנייה ואין מי שיאסוף.</p></div></article>
+</section>
+
+<section class="sec road">
+  <div class="wrap">
+    <h2>לא תצטרכו לשאול איפה החבילה</h2>
+    <p class="sub">כותבים פעם אחת. משם אנחנו כותבים לכם.</p>
+    <ol class="stops">
+      <li class="stop"><h3>כותבים מה שולחים</h3><p class="msg you">היי, מעטפה מהמשרד באשדוד לרחוב הרצל בראשון לציון. צריך להגיע עד 16:00.</p></li>
+      <li class="stop"><h3>מקבלים מחיר ומאשרים</h3><p class="msg us">קיבלנו. זה המחיר, אופנוע יכול לצאת עכשיו. מתאים?</p></li>
+      <li class="stop"><h3>השליח אוסף</h3><p class="msg us">השליח אצלכם בכניסה.</p></li>
+      <li class="stop"><!--ARR--><p class="msg us"><b>נמסר.</b> דנה קיבלה, בקבלה בקומה 2.</p></li>
+    </ol>
+    <p class="eg">ההודעות כאן הן דוגמה.</p>
+  </div>
+</section>
+
+<section class="sec area" id="area">
+  <div class="wrap">
+    <div><h2>אשדוד, יבנה, גדרה וגדרות: זה הבית שלנו</h2>
+    <p class="sub">פה אנחנו גרים, ופה הכי קל לנו להגיע אליכם. לחצו על המקום שלכם, ונתחיל משם.</p></div>
+    <div class="board"><div>
+      <button class="town" type="button" data-from="אשדוד">אשדוד<!--GO--></button>
+      <button class="town" type="button" data-from="יבנה">יבנה<!--GO--></button>
+      <button class="town" type="button" data-from="גדרה">גדרה<!--GO--></button>
+      <button class="town" type="button" data-from="גן יבנה">גן יבנה<!--GO--></button>
+      <div class="vill"><h3>יישובי גדרות</h3><ul>
+        <li><button type="button" data-from="עשרת">עשרת</button></li><li><button type="button" data-from="כפר אביב">כפר אביב</button></li><li><button type="button" data-from="כפר מרדכי">כפר מרדכי</button></li><li><button type="button" data-from="מישר">מישר</button></li><li><button type="button" data-from="משגב דב">משגב דב</button></li><li><button type="button" data-from="שדמה">שדמה</button></li><li><button type="button" data-from="גן הדרום">גן הדרום</button></li></ul></div>
+    </div></div>
+    <p class="also">מגיעים גם לתל אביב, הרצליה, נתניה, ראשון לציון, רחובות, אשקלון, קריית גת ובאר שבע. <a href="/ashdod-yavne-gderot">עוד על משלוחים באשדוד, ביבנה ובגדרות</a></p>
+  </div>
+</section>
+
+<section class="sec" id="reviews" hidden>
+  <div class="wrap"><h2>מה לקוחות כתבו לנו</h2><div class="rev-list" id="revList"></div></div>
+</section>
+
+<section class="sec order" id="order">
+  <div class="wrap order-grid">
+    <form class="label" id="form" novalidate>
+      <div class="label-top"><h2>מה שולחים היום?</h2><output id="routeOut"></output></div>
+      <div class="cells">
+        <div class="cell"><label for="fFrom">מאיפה אוספים</label><input id="fFrom" name="from" required placeholder="עיר, רחוב ומספר" autocomplete="off"></div>
+        <div class="cell"><label for="fTo">לאן מוסרים</label><input id="fTo" name="to" required placeholder="עיר, רחוב ומספר" autocomplete="off"></div>
+        <div class="cell full"><label for="fWhat">מה בחבילה</label><textarea id="fWhat" name="what" rows="1" placeholder="מעטפה, קרטון, מחשב נייד"></textarea></div>
+        <fieldset class="cell"><legend>איך</legend><div class="opts">
+          <label><input id="opt1" type="radio" name="how" value="אופנוע"><span>אופנוע</span></label>
+          <label><input id="opt2" type="radio" name="how" value="רכב"><span>רכב</span></label>
+          <label><input id="opt3" type="radio" name="how" value="תבחרו בשבילי" checked><span>תבחרו בשבילי</span></label></div></fieldset>
+        <fieldset class="cell"><legend>מתי</legend><div class="opts">
+          <label><input id="opt4" type="radio" name="when" value="כמה שיותר מהר" checked><span>כמה שיותר מהר</span></label>
+          <label><input id="opt5" type="radio" name="when" value="היום"><span>היום</span></label>
+          <label><input id="opt6" type="radio" name="when" value="ביום אחר, נתאם"><span>ביום אחר</span></label></div></fieldset>
+        <div class="cell"><label for="fName">השם שלכם</label><input id="fName" name="name" required autocomplete="name"></div>
+        <div class="cell"><label for="fTel">טלפון לתיאום</label><input id="fTel" name="tel" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></div>
+      </div>
+      <div class="send">
+        <button class="btn btn-g" type="submit" value="wa"><!--WA-->לשלוח בוואטסאפ</button>
+        <button class="btn btn-o" type="submit" value="mail"><!--MAIL-->לשלוח במייל</button>
+      </div>
+      <p class="sent" id="sent" role="status" hidden></p>
+      <p class="privacy">נחזור אליכם עם מחיר, ורק אחרי שתאשרו שליח יוצא. הפרטים נשלחים ישר אלינו, והאתר לא שומר אותם.</p>
+      <div class="bars" aria-hidden="true"></div>
+    </form>
+    <aside class="talk">
+      <h3>אין כוח לטופס?</h3>
+      <p>שלחו הודעה עם שלוש מילים: מאיפה, לאן, ומה.</p>
+      <ul>
+        <li><a data-wa><!--WA--><span>וואטסאפ<small data-wa-num hidden></small></span></a></li>
+        <li data-tel-row hidden><a data-tel-link><!--TEL--><span>טלפון<small data-tel-num dir="ltr" style="text-align:right"></small></span></a></li>
+        <li><a data-mail><!--MAIL--><span>מייל<small data-mail-addr hidden></small></span></a></li>
+      </ul>
+      <p data-hours hidden></p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec faq">
+  <div class="wrap">
+    <h2>מה שואלים אותנו</h2>
+    <div class="list"><!--FAQ--></div>
+  </div>
+</section>
+
+<nav class="sec guides" aria-label="מדריכים"><div class="wrap"><h2>כדאי לדעת לפני ששולחים</h2><ul><!--GUIDES--></ul></div></nav>
+
+<section class="end">
+  <!--IMGEND-->
+  <div class="wrap"><h2>יש משהו שצריך להגיע היום?</h2><p>כתבו לנו מאיפה, לאן ומה שולחים.</p>
+  <div class="end-cta"><a class="btn btn-y" data-wa><!--WA-->לכתוב בוואטסאפ</a><a class="btn btn-w" href="#order">למלא טופס</a></div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>נמסר שליחויות, משלוחי אקספרס במרכז ובדרום</p>
+  <p data-hours hidden></p>
+  <p><a data-tel-link data-tel dir="ltr"></a></p>
+  <p data-id hidden></p>
+</div></footer>
+
+<nav class="bar" id="bar" aria-label="הזמנה מהירה"><a class="btn btn-y" href="#order">להזמין שליח</a><a class="btn btn-g" data-wa><!--WA-->וואטסאפ</a></nav>
+
+<script type="module" src="/app.js?v=/*V*/"></script>
+</body>
+</html>
