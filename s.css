@@ -1,0 +1,31 @@
+@font-face{font-family:'Miriam Libre';font-weight:700;font-display:swap;src:url(/f/m-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Miriam Libre';font-weight:700;font-display:swap;src:url(/f/m-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+20AC,U+2122}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(/f/p4-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(/f/p4-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+20AC,U+2122}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(/f/p6-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(/f/p6-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+20AC,U+2122}
+*{box-sizing:border-box;margin:0}
+:root{--sign:#00593f;--sea:#003f3a;--line:#ffc61a;--ink:#14211d;--mute:#4d5f58;--paper:#edf1ee}
+body{background:#fff;color:var(--ink);font:400 18px/1.7 "IBM Plex Sans Hebrew",Arial,sans-serif;text-align:right}
+h1,h2{font-family:"Miriam Libre",Arial,sans-serif;font-weight:700;line-height:1.12;text-wrap:balance}
+a{color:var(--sign)}:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+header{position:relative;color:#fff;background:var(--sea);overflow:hidden;isolation:isolate}
+header .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;z-index:-1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.top svg{height:46px;width:auto;display:block}.top a:last-child{color:#fff;font-weight:600;font-size:20px;text-decoration:none;direction:ltr}
+.head{padding-block:clamp(36px,7vw,84px) clamp(44px,8vw,96px);max-width:640px}
+h1{font-size:clamp(38px,5.6vw,64px)}.lead{margin-top:18px;font-size:clamp(18px,2vw,22px);line-height:1.5;color:#e8f1ec}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(32px,6vw,80px);padding-block:clamp(40px,6vw,72px);align-items:start}
+article{max-width:680px}article h2{font-size:clamp(26px,3vw,34px);margin:44px 0 14px}article h2:first-child{margin-top:0}
+article p{margin-block:14px}article ul,article ol{padding:0 24px 0 0;margin-block:14px}article li{margin-block:9px}article li::marker{color:var(--sign);font-weight:600}
+.tbl{overflow-x:auto;margin-block:18px}table{border-collapse:collapse;width:100%;font-size:17px}th,td{text-align:right;padding:12px 0 12px 18px;border-bottom:1px solid #c6d1cb;vertical-align:top}thead th{border-bottom:3px solid var(--ink);font-weight:600}
+blockquote{background:var(--paper);border-radius:8px;padding:18px 22px;margin-block:18px}.note{color:var(--mute);font-size:16px}
+aside{position:sticky;top:24px;background:var(--sign);color:#fff;border-radius:14px;padding:10px}
+aside div{border:3px solid #fff;border-radius:8px;padding:22px 20px}aside b{font:700 26px/1.15 "Miriam Libre",Arial,sans-serif;display:block}aside p{margin-top:10px;font-size:17px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--line);color:var(--ink);font-weight:600;text-decoration:none;border-radius:6px;min-height:52px;padding:10px 14px;margin-top:18px}.btn svg{width:24px;height:24px}.btn:hover{background:#ffd552}
+article .deal{background:var(--line);border-radius:10px;padding:20px 24px;margin:0 0 40px;font-size:19px;line-height:1.5}.deal b{display:block;font:700 28px/1.2 "Miriam Libre",Arial,sans-serif;margin-bottom:6px}
+nav.more{background:var(--paper);padding-block:44px}nav.more h2{font-size:28px}nav.more ul{list-style:none;padding:0;margin-top:16px;columns:2;column-gap:48px}nav.more li{padding-block:9px;break-inside:avoid;font-size:19px;font-weight:600}
+footer{background:var(--sea);color:#dbe7e1;padding-block:30px;font-size:17px}footer a{color:#fff}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{position:static;order:2}nav.more ul{columns:1}header .bg{opacity:.45}}
+@media print{header,aside,nav,footer{display:none}}
